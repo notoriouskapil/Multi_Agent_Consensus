@@ -1,0 +1,191 @@
+
+
+:root {
+  /* --- Council Chamber Theme (refined Midnight Glass) --- */
+
+  /* Backgrounds */
+  --bg-dark: #000000;
+  --bg-darker: #010402;
+  --bg-card: rgba(0, 20, 15, 0.9);
+  --bg-sidebar: #010805;
+
+  /* Text */
+  --text-primary: #e0f2e0;
+  --text-secondary: #a0bca0;
+  --text-muted: #5c6b7c;
+
+  /* Accents */
+  --accent-primary: #bfff00;
+  --accent-primary-dim: rgba(191, 255, 0, 0.25);
+  --accent-stage1: #00ff9d;
+  --accent-stage2: #27ae60;
+  --accent-stage3: #00f2ff;
+  --accent-chairman: #00ff9d;
+  --accent-chairman-dim: rgba(0, 255, 157, 0.2);
+
+  /* Borders */
+  --border-color: rgba(0, 242, 255, 0.2);
+  --border-glass: rgba(0, 242, 255, 0.3);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-content: 'Source Serif 4', Georgia, serif;
+  --font-code: 'JetBrains Mono', monospace;
+
+  /* Shadows & glow */
+  --shadow-glass: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow-blue: 0 0 24px rgba(191, 255, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #000000;
+
+  background-image:
+    radial-gradient(ellipse 100% 70% at 50% -10%, rgba(191, 255, 0, 0.08) 0%, transparent 60%),
+    radial-gradient(circle 850px at 50% 50%, rgba(0, 50, 25, 0.18) 0%, transparent 75%),
+    linear-gradient(180deg, #020a04 0%, #010401 45%, #000000 100%);
+
+  background-attachment: fixed;
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Global Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* --- Glassmorphism Utility Classes --- */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(12px)) {
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.95);
+  }
+}
+
+/* Optional grain overlay for depth (subtle) */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Markdown Content Styling */
+.markdown-content {
+  font-family: var(--font-content);
+  font-size: 15px;
+  line-height: 1.75;
+  color: #e2e8f0;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-content p {
+  margin-bottom: 1em;
+}
+
+.markdown-content code {
+  font-family: var(--font-code);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #f472b6; /* Pink-400 for inline code */
+}
+
+.markdown-content pre {
+  background: #020617; /* Almost black */
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 0.85em;
+}
+
+.markdown-content ul, .markdown-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid var(--accent-primary);
+  margin: 1em 0;
+  padding-left: 1em;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(59, 130, 246, 0.05);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Global Button Reset */
+button {
+  font-family: var(--font-ui);
+}
+
+h1 span, .sidebar-title {
+  color: #bfff00 !important;
+  -webkit-text-fill-color: #bfff00 !important;
+  text-shadow: 0 0 10px rgba(191, 255, 0, 0.3);
+  box-shadow: inset 0 0 10px rgba(191, 255, 0, 0.05), 0 4px 15px rgba(0, 0, 0, 0.4);
+  display: inline-block;
+}
+
+/* Styling Member Labels and Metadata */
+.member-label,
+.conversation-meta,
+.sidebar-version {
+  color: #ffcc00 !important; /* Cyber Amber/Yellow */
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  opacity: 1 !important; /* Ensure they are bright and readable */
+}
